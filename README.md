@@ -221,51 +221,6 @@ backend/
 
 ---
 
-## 🚀 Запуск проекта
-
-### Через Docker (рекомендуется)
-
-```bash
-# Собрать образ
-docker build -t julifit-backend .
-
-# Запустить контейнер
-docker run -p 8000:8000 --env-file .env julifit-backend
-```
-
-### Локально
-
-```bash
-# Создать и активировать виртуальное окружение
-python -m venv .venv
-.venv\Scripts\activate  # Windows
-source .venv/bin/activate  # Linux/macOS
-
-# Установить зависимости
-pip install -r requirements.txt
-
-# Запустить сервер
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
-
-### Переменные окружения (`.env`)
-
-```env
-PROJECT_TITLE=JuliFIT
-POSTGRES_DB=julifit
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=your_password
-DATABASE_URL=postgresql+asyncpg://postgres:your_password@localhost/julifit
-DATABASE_URL_LOCAL=postgresql+asyncpg://postgres:your_password@localhost/julifit
-DEBUG=True
-SECRET_KEY=your_secret_key
-ALGORITHM=HS256
-OPENROUTER_API_KEY=your_openrouter_api_key
-MAX_RETRY=3
-```
-
----
-
 ## 🐳 Docker
 
 Используется **многоэтапная сборка** (`multi-stage build`) для минимизации размера финального образа:
